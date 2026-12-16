@@ -1,0 +1,47 @@
+.dialogue {
+  position: relative;
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 1.1rem 1.2rem 1.4rem;
+  color: #f4effa;
+  background: rgb(18 14 34 / 0.92);
+  border: 3px solid #f4effa;
+  outline: 3px solid var(--ink);
+  border-radius: 6px;
+}
+
+.dialogue dt {
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.dialogue dd {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.dialogue__caret {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.4rem;
+  font-size: 0.7rem;
+  animation: blink-caret 1s steps(1) infinite;
+}
+
+/* Short phones: same text, tighter box. */
+@media (max-width: 899px) and (max-height: 760px) {
+  .dialogue {
+    gap: 0.5rem;
+    padding: 0.75rem 0.9rem 1rem;
+  }
+
+  .dialogue dd {
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+}

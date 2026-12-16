@@ -1,0 +1,44 @@
+.nav-arrow {
+  position: fixed;
+  z-index: 21;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  transition: scale 150ms var(--ease-out);
+}
+
+.nav-arrow:hover {
+  scale: 1.08;
+}
+
+.nav-arrow svg {
+  width: 22px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-arrow--prev {
+  left: max(0.75rem, env(safe-area-inset-left));
+}
+
+.nav-arrow--next {
+  right: max(0.75rem, env(safe-area-inset-right));
+}
+
+@media (min-width: 768px) {
+  .nav-arrow {
+    bottom: auto;
+    top: 50%;
+    translate: 0 -50%;
+  }
+}

@@ -1,0 +1,63 @@
+.project-modal {
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  color: var(--ink);
+  overflow-y: auto;
+}
+
+.project-modal::backdrop {
+  background: rgb(20 16 40 / 0.6);
+}
+
+.project-modal article {
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.project-modal__level {
+  justify-self: start;
+  padding: 0.25rem 0.5rem;
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  background: var(--gold);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+}
+
+.project-modal__title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+
+.project-modal h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.project-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.project-modal__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.project-modal__link svg {
+  width: 1.1rem;
+  flex: none;
+}

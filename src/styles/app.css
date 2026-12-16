@@ -1,0 +1,21 @@
+.app {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.iris {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  visibility: hidden;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, #2b2250 0%, #120d24 70%);
+}

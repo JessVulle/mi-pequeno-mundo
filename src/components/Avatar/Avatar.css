@@ -1,0 +1,50 @@
+.avatar {
+  --avatar-h: clamp(10rem, min(68vw, 46dvh), 24rem);
+  flex: none;
+}
+
+.avatar img {
+  display: block;
+  user-select: none;
+}
+
+.avatar--full {
+  height: var(--avatar-h);
+  aspect-ratio: 420 / 1353;
+  filter: drop-shadow(0 6px 0 rgb(0 0 0 / 0.12));
+  transform-origin: 50% 100%;
+}
+
+.avatar--full .avatar__sway,
+.avatar--full img {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+
+/* Greeting strip: --frames images side by side; --f picks the visible one. */
+.avatar--sprite .avatar__sway {
+  overflow: hidden;
+}
+
+.avatar--sprite img {
+  --f: 0;
+  width: calc(var(--frames) * 100%);
+  max-width: none;
+  translate: calc(var(--f) * -100% / var(--frames)) 0;
+  transform-origin: calc(50% / var(--frames)) 100%;
+}
+
+/* Head-and-shoulders crop of the same illustration. */
+.avatar--portrait {
+  width: 100%;
+  aspect-ratio: 84 / 100;
+  overflow: hidden;
+}
+
+.avatar--portrait img {
+  width: 170%;
+  height: auto;
+  max-width: none;
+  margin-left: -43%;
+}

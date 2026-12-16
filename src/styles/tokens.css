@@ -1,0 +1,47 @@
+:root {
+  --ink: #1f1a2e;
+  --ink-soft: #4a4260;
+  --paper: #fffaf1;
+  --paper-2: #f4ead6;
+  --accent: #d8433b;
+  --accent-ink: #fff6ee;
+  --gold: #f2c14e;
+  --gold-ink: #4d3500;
+  --focus: #ffe066;
+
+  --font-pixel: 'Press Start 2P', ui-monospace, monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  --font-serif: 'Fraunces', Georgia, serif;
+
+  --border: 3px solid var(--ink);
+  --shadow: 4px 4px 0 var(--ink);
+  --shadow-sm: 2px 2px 0 var(--ink);
+  --radius: 6px;
+
+  --hud-top: 7.25rem;
+  --hud-bottom: 5rem;
+  --tap: 44px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --hud-bottom: 2rem;
+  }
+}
+
+/* Centered headers clear the corner HUD (sound, cat) on wide screens, so they can start higher. */
+@media (min-width: 768px) {
+  .scene--welcome .scene__content,
+  .scene--ending .scene__content {
+    padding-top: 3.5rem;
+  }
+}
+
+/* Worlds whose header leaves room for the cat start just below the sound button. */
+.scene--about .scene__content,
+.scene--projects .scene__content,
+.scene--skills .scene__content,
+.scene--interests .scene__content {
+  padding-top: 5.75rem;
+}

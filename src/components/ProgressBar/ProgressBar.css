@@ -1,0 +1,64 @@
+.progress {
+  position: fixed;
+  top: max(0.5rem, env(safe-area-inset-top));
+  left: max(0.75rem, env(safe-area-inset-left));
+  right: max(0.75rem, env(safe-area-inset-right));
+  z-index: 21;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.progress__list {
+  flex: 1;
+  display: flex;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progress__list li {
+  flex: 1;
+}
+
+/* Tall invisible hit area around a thin visible bar. */
+.progress__seg {
+  position: relative;
+  width: 100%;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.progress__seg::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 7px;
+  translate: 0 -50%;
+  background: rgb(255 255 255 / 0.85);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  transition: background 300ms var(--ease-out);
+}
+
+.progress__seg.is-done::after {
+  background: var(--gold);
+}
+
+.progress__seg[aria-current='step']::after {
+  background: var(--accent);
+}
+
+.progress__count {
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.85);
+  padding: 0.2rem 0.35rem;
+  border-radius: 4px;
+}

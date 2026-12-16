@@ -1,0 +1,36 @@
+.particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+.particles--fireflies .particle {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff6a8;
+  box-shadow:
+    0 0 6px 2px rgb(255 240 140 / 0.8),
+    0 0 16px 6px rgb(255 220 90 / 0.3);
+}
+
+.particles--petals .particle {
+  width: 10px;
+  height: 7px;
+  background: #f9c3d4;
+  border-radius: 70% 0 70% 0;
+  opacity: 0.9;
+}
+
+.particles--sparkles .particle {
+  width: 4px;
+  height: 4px;
+  background: #c7f3ff;
+  box-shadow: 0 0 8px 2px rgb(150 220 255 / 0.7);
+}

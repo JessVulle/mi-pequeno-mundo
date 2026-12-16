@@ -1,0 +1,110 @@
+/* Ambient CSS loops. Anything driven by user input lives in GSAP instead. */
+@keyframes drift {
+  from {
+    transform: translateX(-30vw);
+  }
+  to {
+    transform: translateX(130vw);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scaleY(1) skewX(0deg);
+    opacity: 1;
+  }
+  25% {
+    transform: scaleY(1.12) skewX(-3deg);
+  }
+  50% {
+    transform: scaleY(0.92) skewX(2deg);
+    opacity: 0.85;
+  }
+  75% {
+    transform: scaleY(1.06) skewX(-1deg);
+  }
+}
+
+@keyframes coin-spin {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.15);
+  }
+}
+
+@keyframes blink-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.anim-drift {
+  animation: drift linear infinite;
+}
+
+.anim-sway {
+  animation: sway 4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.anim-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.anim-glow {
+  animation: pulse-glow 3.5s ease-in-out infinite;
+}
+
+.anim-flicker {
+  animation: flicker 0.9s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
