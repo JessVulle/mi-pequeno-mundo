@@ -748,3 +748,20 @@
     --avatar-h: clamp(12rem, 62dvh, 28rem);
   }
 }
+
+/* Title a bit lower: tighter gaps between the blocks pay for it. */
+@media (max-width: 899px) {
+  .skills__inner {
+    gap: 0.5rem;
+  }
+
+  .skills__header {
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 899px) and (max-height: 760px) {
+  .skills__header {
+    margin-top: 0.5rem;
+  }
+}
