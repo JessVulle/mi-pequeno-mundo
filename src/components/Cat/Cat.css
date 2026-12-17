@@ -68,3 +68,15 @@
     font-size: 0.9rem;
   }
 }
+
+/* Phones: a slightly smaller cat and hint. */
+@media (max-width: 899px) {
+  .cat-sprite {
+    width: 3.5rem;
+  }
+
+  .cat__hint {
+    padding: 0.05rem 0.3rem;
+    font-size: 0.58rem;
+  }
+}

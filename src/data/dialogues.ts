@@ -7,6 +7,7 @@ export const catLines: Record<SceneId, string[]> = {
     'Pulsa START cuando estés lista.',
   ],
   about: [
+    'Toca a Jessica para ver sus logros.',
     'Aquí de noche brillan las luciérnagas.',
     'Jessica programa, prueba y protege.',
     'Miau… qué luna tan bonita.',

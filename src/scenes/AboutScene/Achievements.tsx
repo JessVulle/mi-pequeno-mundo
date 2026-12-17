@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Avatar } from '../../components/Avatar/Avatar'
 import { profile } from '../../data/profile'
 
 /** Native <dialog>: focus trap, Escape and focus return come from the browser. */
@@ -19,6 +20,9 @@ export function Achievements({ open, onClose }: { open: boolean; onClose: () => 
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
     >
+      <div className="bag__hero" aria-hidden="true">
+        <Avatar greet="star" />
+      </div>
       <h2 id="bag-title" className="bag__title pixel-title">
         Mochila de logros
       </h2>

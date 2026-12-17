@@ -126,9 +126,14 @@ export default function AboutScene() {
           </h1>
 
           <div className="about__party">
-            <div className="z-chars about__hero">
-              <Avatar />
-            </div>
+            <button
+              type="button"
+              className="z-chars about__hero"
+              onClick={() => setBag(true)}
+              aria-label="Ver mis logros"
+            >
+              <Avatar greet="backpack" />
+            </button>
             <figure className="about__card z-ui">
               <div className="about__portrait">
                 <Avatar variant="portrait" />

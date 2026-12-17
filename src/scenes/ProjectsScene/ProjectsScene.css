@@ -271,3 +271,16 @@
     font-size: 1.05rem;
   }
 }
+
+/* Phones: the header and cards a little lower. */
+@media (max-width: 899px) {
+  .projects__header {
+    margin-top: 1.25rem;
+  }
+}
+
+@media (max-width: 899px) and (max-height: 760px) {
+  .projects__header {
+    margin-top: 0.5rem;
+  }
+}

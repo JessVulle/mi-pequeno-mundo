@@ -50,6 +50,32 @@ const GREETINGS = {
       [3, 0.14],
     ],
   },
+  // About world: holds her backpack straps, timing taken from the original GIF.
+  backpack: {
+    src: '/avatar/backpack.webp',
+    w: 824,
+    h: 596,
+    frames: 4,
+    steps: [
+      [0, 0.65],
+      [1, 0.25],
+      [2, 0.45],
+      [3, 0.35],
+    ],
+  },
+  // Achievements window: shows off a star, timing taken from the original GIF.
+  star: {
+    src: '/avatar/star.webp',
+    w: 904,
+    h: 612,
+    frames: 4,
+    steps: [
+      [0, 0.5],
+      [1, 0.3],
+      [2, 0.65],
+      [3, 0.3],
+    ],
+  },
   // Skills world: points at the skills, four frames of 0.24 s.
   point: {
     src: '/avatar/point.webp',
