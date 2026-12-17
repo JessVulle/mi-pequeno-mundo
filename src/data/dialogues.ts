@@ -2,7 +2,7 @@ import type { SceneId } from '../types'
 
 export const catLines: Record<SceneId, string[]> = {
   welcome: [
-    '¡Miau! Bienvenida, viajera.',
+    '¡Miau! Bienvenido, viajero.',
     'Las monedas son de verdad, tócalas.',
     'Pulsa START cuando estés lista.',
   ],

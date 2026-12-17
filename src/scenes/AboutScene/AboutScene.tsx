@@ -120,7 +120,7 @@ export default function AboutScene() {
       <div className="scene__content">
         <div className="scene__inner about__inner">
           <h1 id="about-title" className="about__heading pixel-title z-ui">
-            JUGADORA 1
+            JUGADOR 1
           </h1>
 
           <div className="about__party">

@@ -23,7 +23,7 @@ export const interests: Interest[] = [
   {
     id: 'learning',
     label: 'Aprender cosas nuevas',
-    back: 'Aprendo rápido y por cuenta propia: adopté todo el stack de OfficeCore durante el proyecto.',
+    back: 'Aprendo rápido y por cuenta propia: en OfficeCore aprendí todas sus tecnologías sobre la marcha.',
     color: '#ffeaa0',
   },
   {
