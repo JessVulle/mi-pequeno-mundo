@@ -161,3 +161,93 @@
     font-size: 1.05rem;
   }
 }
+
+/* Every card the same size: equal rows, the card fills its cell and the
+   tags row sits at the bottom. */
+.projects__list {
+  grid-auto-rows: 1fr;
+}
+
+.projects__list > li {
+  display: grid;
+}
+
+.projects__card {
+  grid-template-rows: auto 1fr auto;
+}
+
+.projects__summary {
+  align-self: start;
+}
+
+.projects__card .chips {
+  align-self: end;
+}
+
+/* Centred on the tags row it shares (the row is the tags' height). */
+.projects__more {
+  align-self: center;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 899px) {
+  .projects__card {
+    grid-template-rows: auto 1fr;
+  }
+}
+
+/* Computers: bigger cards, phones keep their size. */
+@media (min-width: 900px) {
+  .scene--projects .scene__inner {
+    max-width: 68rem;
+  }
+
+  .projects__list {
+    gap: 1.75rem 2rem;
+  }
+
+  .projects__card {
+    min-height: clamp(12rem, 30dvh, 16rem);
+    padding: 1.7rem 1.5rem 1.3rem;
+    row-gap: 0.75rem;
+  }
+
+  .projects__name {
+    font-size: 1.45rem;
+  }
+
+  .projects__summary {
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  .projects__level {
+    font-size: 0.58rem;
+  }
+
+  .projects__more {
+    font-size: 0.58rem;
+  }
+}
+
+/* Short laptop screens: a step back so there is still no scroll. */
+@media (min-width: 900px) and (max-height: 720px) {
+  .projects__list {
+    gap: 1.25rem 2rem;
+  }
+
+  .projects__card {
+    min-height: 0;
+    padding: 1.4rem 1.3rem 1rem;
+    row-gap: 0.55rem;
+  }
+
+  .projects__name {
+    font-size: 1.3rem;
+  }
+
+  .projects__summary {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+}

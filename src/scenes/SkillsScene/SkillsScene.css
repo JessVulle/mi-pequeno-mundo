@@ -765,3 +765,58 @@
     margin-top: 0.5rem;
   }
 }
+
+/* Phones: she fills whatever height is left under the card, so she is as tall
+   as possible without touching it. Absolute so her size never pushes the layout. */
+@media (max-width: 899px) {
+  .skills__hero {
+    position: relative;
+    flex: 1 1 auto;
+    align-self: stretch;
+    min-height: 8rem;
+    margin-top: 0;
+  }
+
+  .skills__hero .avatar--full {
+    --avatar-h: min(100%, 16rem);
+    position: absolute;
+    bottom: 0;
+    left: 47%;
+  }
+
+  .skills__hero .bubble {
+    position: absolute;
+    right: 56%;
+    bottom: 58%;
+    width: auto;
+    max-width: calc(44% - 0.5rem);
+    text-align: center;
+  }
+}
+
+@media (min-width: 900px) {
+  .skills__hero .avatar--full {
+    --avatar-h: clamp(11rem, 54dvh, 24rem);
+  }
+}
+
+/* Same card size on every tab: all groups share one grid cell, so the cell is as
+   tall as the biggest; the inactive ones are only hidden. */
+@media (max-width: 899px) {
+  .skills__groups > .skills__group {
+    grid-area: 1 / 1;
+  }
+
+  .skills__group.is-off {
+    display: block;
+    visibility: hidden;
+  }
+}
+
+/* Wide screens: the four cards in equal rows. */
+@media (min-width: 900px) {
+  .skills__groups {
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+  }
+}

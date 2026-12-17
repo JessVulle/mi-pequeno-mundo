@@ -259,3 +259,62 @@
     margin-bottom: calc(1rem - var(--hud-bottom));
   }
 }
+
+/* Computers: bigger cards, avatar and bubble; phones keep their size. */
+@media (min-width: 900px) {
+  .scene--interests .scene__inner {
+    max-width: 70rem;
+    column-gap: 3rem;
+  }
+
+  .interests__header h1 {
+    font-size: 1.15rem;
+  }
+
+  .interests__header p {
+    font-size: 0.95rem;
+  }
+
+  .likes {
+    gap: 18px;
+  }
+
+  .flip {
+    height: clamp(120px, 21dvh, 200px);
+  }
+
+  .interest-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .face {
+    gap: 10px;
+    padding: 10px 14px;
+  }
+
+  .face b {
+    font-size: 17px;
+  }
+
+  .face.back {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .pbtn {
+    padding: 6px 11px;
+    font-size: 13px;
+  }
+
+  .interests__hero .avatar--full {
+    --avatar-h: clamp(14rem, 64dvh, 32rem);
+  }
+
+  .interests__hero .bubble {
+    right: -6%;
+    max-width: 200px;
+    padding: 0.7rem 1rem;
+    font-size: 16px;
+  }
+}
