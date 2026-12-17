@@ -50,3 +50,21 @@
   border-top: 0;
   border-bottom-color: var(--ink);
 }
+
+/* Computers: a bigger cat, hint and speech bubble. */
+@media (min-width: 900px) {
+  .cat-sprite {
+    width: 5rem;
+  }
+
+  .cat__hint {
+    padding: 0.12rem 0.5rem;
+    font-size: 0.72rem;
+  }
+
+  .cat__bubble {
+    max-width: 14rem;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+  }
+}

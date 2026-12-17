@@ -251,3 +251,23 @@
     line-height: 1.45;
   }
 }
+
+/* Computers: a slightly bigger header (portrait, title, subtitle). */
+@media (min-width: 900px) {
+  .projects__header {
+    gap: 1.1rem;
+  }
+
+  .projects__portrait {
+    width: 4.6rem;
+  }
+
+  .projects__title {
+    font-size: 1.15rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .projects__header p {
+    font-size: 1.05rem;
+  }
+}

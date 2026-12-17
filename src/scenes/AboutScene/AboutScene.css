@@ -290,3 +290,129 @@
     display: none;
   }
 }
+
+/* Computers: everything centred on screen, a bigger Jessica and card on the
+   left and the stats box on the right. Phones keep their layout. */
+@media (min-width: 900px) {
+  .scene--about .scene__inner {
+    max-width: 74rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+    column-gap: 3.5rem;
+  }
+
+  .about__party {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .about__stats {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+  }
+
+  .about__hero .avatar--full {
+    --avatar-h: clamp(14rem, 56dvh, 30rem);
+  }
+
+  .about__portrait {
+    width: clamp(8rem, 11vw, 10.5rem);
+  }
+
+  .about__card figcaption {
+    font-size: 1rem;
+  }
+
+  .about__card strong {
+    font-size: 0.95rem;
+  }
+
+  .about__bag-btn {
+    padding: 0.6rem 1rem;
+    font-size: 0.65rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .about__stats .dialogue {
+    gap: 1.1rem;
+    padding: 1.5rem 1.7rem 1.8rem;
+  }
+
+  .about__stats .dialogue dt {
+    font-size: 0.68rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .about__stats .dialogue dd {
+    font-size: clamp(1rem, 1.35vw, 1.3rem);
+    line-height: 1.55;
+  }
+}
+
+/* Card a little higher than her feet on computers. */
+@media (min-width: 900px) {
+  .about__card {
+    margin-bottom: 3rem;
+  }
+}
+
+/* Computers: no portrait card, just Jessica with the backpack button under her. */
+@media (min-width: 900px) {
+  .about__portrait,
+  .about__card figcaption {
+    display: none;
+  }
+
+  .about__party {
+    grid-template-columns: auto;
+    justify-items: center;
+    gap: 1.25rem;
+  }
+
+  .about__card {
+    margin-bottom: 0;
+  }
+
+  .about__hero .avatar--full {
+    --avatar-h: clamp(14rem, 52dvh, 28rem);
+  }
+
+  .about__bag-btn {
+    padding: 0.75rem 1.3rem;
+    font-size: 0.7rem;
+  }
+}
+
+/* Computers: "JUGADOR 1" sits right above her head, the pair centred on screen. */
+@media (min-width: 900px) {
+  .scene--about .scene__inner {
+    grid-template-rows: 1fr auto auto 1fr;
+    row-gap: 0.75rem;
+  }
+
+  .about__heading {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: center;
+  }
+
+  .about__party {
+    grid-row: 3;
+  }
+
+  .about__stats {
+    grid-row: 2 / 4;
+  }
+
+  .about__tagline {
+    grid-row: 4;
+    align-self: end;
+  }
+}

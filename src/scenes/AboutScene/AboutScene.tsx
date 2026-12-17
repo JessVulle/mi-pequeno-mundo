@@ -148,7 +148,7 @@ export default function AboutScene() {
             </figure>
           </div>
 
-          <div className="z-ui">
+          <div className="about__stats z-ui">
             <DialogueBox entries={profile.stats} />
           </div>
           <p className="about__tagline z-ui">{profile.tagline}</p>

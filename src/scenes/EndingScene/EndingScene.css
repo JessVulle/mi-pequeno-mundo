@@ -108,3 +108,49 @@
     --avatar-h: clamp(9rem, 30dvh, 24rem);
   }
 }
+
+/* Computers: bigger Jessica, bubble, message, icons and button. */
+@media (min-width: 900px) {
+  .ending__hero .avatar--full {
+    --avatar-h: clamp(12rem, 44dvh, 28rem);
+  }
+
+  .ending__bubble {
+    max-width: 11rem;
+    padding: 0.7rem 1rem;
+    font-size: 1.1rem;
+  }
+
+  .ending__message {
+    font-size: 1.2rem;
+  }
+
+  .ending__links {
+    gap: 1.25rem;
+  }
+
+  .ending__link {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .ending__link svg {
+    width: 2.2rem;
+  }
+
+  .ending__restart {
+    padding: 0.9rem 1.6rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Short laptop screens: a step back so there is still no scroll. */
+@media (min-width: 900px) and (max-height: 720px) {
+  .ending__inner {
+    gap: 0.7rem;
+  }
+
+  .ending__hero .avatar--full {
+    --avatar-h: clamp(11rem, 34dvh, 28rem);
+  }
+}
