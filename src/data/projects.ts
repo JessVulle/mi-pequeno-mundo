@@ -7,7 +7,7 @@ export const projects: Project[] = [
     name: 'Pruebas automatizadas POS + ERP',
     summary:
       'Red de regresión para un sistema de punto de venta y ERP, con foco en contabilidad e inventario.',
-    tags: ['TypeScript', 'Playwright', 'Vitest', 'GitHub Actions'],
+    tags: ['TypeScript', 'Playwright', 'Vitest', 'GitHub Actions', 'PostgreSQL', 'Docker'],
     links: [
       { label: 'Ver en GitHub', href: 'https://github.com/JessVulle/JessVulle#proyecto-pos' },
     ],
@@ -31,7 +31,15 @@ export const projects: Project[] = [
     name: 'KODE',
     summary:
       'Planificador universitario inteligente que centraliza horarios, tareas, calificaciones y sesiones de estudio.',
-    tags: ['Kotlin', 'Jetpack Compose', 'Spring Boot', 'PostgreSQL', 'Spring Security', 'Gemini'],
+    tags: [
+      'Kotlin',
+      'Jetpack Compose',
+      'Spring Boot',
+      'PostgreSQL',
+      'Spring Security',
+      'Supabase',
+      'Gemini',
+    ],
     links: [
       { label: 'Ver en GitHub', href: 'https://github.com/JessVulle/JessVulle#proyecto-kode' },
     ],
@@ -53,7 +61,7 @@ export const projects: Project[] = [
       'Vitest',
       'Docker',
       'Vercel',
-      'Supabase',
+      'Neon',
       'Sentry',
     ],
     links: [

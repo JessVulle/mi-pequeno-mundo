@@ -16,6 +16,7 @@ export const skillGroups: SkillGroup[] = [
       'PostgreSQL',
       'Prisma',
       'Supabase',
+      'Neon',
     ],
   },
   {
