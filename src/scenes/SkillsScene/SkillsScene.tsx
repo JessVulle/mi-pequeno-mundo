@@ -197,7 +197,7 @@ export default function SkillsScene({ goTo }: SceneProps) {
                             </>
                           ) : (
                             <p className="skills__scroll-empty">
-                              Todavía no aparece en los proyectos de este portafolio.
+                              Lo he practicado en cursos, laboratorios y estudio personal.
                             </p>
                           )}
                         </div>
