@@ -820,3 +820,9 @@
     align-items: stretch;
   }
 }
+
+/* No ornament lines around the title. */
+.skills__header::before,
+.skills__header::after {
+  content: none;
+}
