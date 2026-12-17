@@ -28,11 +28,6 @@ export default function AboutScene() {
       gsap
         .timeline()
         .from('.about__heading', { opacity: 0, x: -20, duration: 0.5 })
-        .from(
-          '.about__card',
-          { opacity: 0, y: 30, rotation: 4, duration: 0.6, ease: 'back.out(1.6)' },
-          '-=0.2',
-        )
         .from('.about__tagline', { opacity: 0, duration: 0.8 }, '+=2')
       gsap.to('.about__clouds', { xPercent: -50, duration: 80, ease: 'none', repeat: -1 })
       return pointerParallax(root.current!)
@@ -134,23 +129,6 @@ export default function AboutScene() {
             >
               <Avatar greet="backpack" />
             </button>
-            <figure className="about__card z-ui">
-              <div className="about__portrait">
-                <Avatar variant="portrait" />
-              </div>
-              <figcaption>
-                <strong className="pixel-title">{profile.name.toUpperCase()}</strong>
-                <span className="about__class">Clase</span>
-                <span>{profile.role}</span>
-              </figcaption>
-              <button
-                type="button"
-                className="pixel-btn about__bag-btn"
-                onClick={() => setBag(true)}
-              >
-                Mochila de logros
-              </button>
-            </figure>
           </div>
 
           <div className="about__stats z-ui">

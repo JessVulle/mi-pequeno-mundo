@@ -44,6 +44,11 @@ svg {
   max-width: 100%;
 }
 
+/* Backdrops are drawn wider than the screen (parallax bleed); don't cap them. */
+.layer--bg svg {
+  max-width: none;
+}
+
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
