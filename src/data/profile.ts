@@ -17,6 +17,11 @@ export const profile: Profile = {
     { label: 'Especialidad', value: 'Desarrollo full stack y QA' },
     { label: 'Busco', value: 'Empleo como junior en full stack y QA' },
   ],
+  certifications: [
+    { name: 'Claude Academy: Claude Code 101', issuer: 'Anthropic', date: 'Noviembre 2026' },
+    { name: 'Claude Academy: Claude 101', issuer: 'Anthropic', date: 'Octubre 2026' },
+    { name: 'Scrum Fundamentals Certified', issuer: 'SCRUMstudy', date: 'Abril 2026' },
+  ],
   links: [
     { label: 'GitHub', href: 'https://github.com/JessVulle' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jessica-villegas-897022424/' },

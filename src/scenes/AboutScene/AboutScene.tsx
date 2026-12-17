@@ -1,12 +1,13 @@
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { pointerParallax } from '../../animations/parallax'
 import { Avatar } from '../../components/Avatar/Avatar'
 import { DialogueBox } from '../../components/DialogueBox/DialogueBox'
 import { ParticleField } from '../../components/ParticleField/ParticleField'
 import { profile } from '../../data/profile'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { Achievements } from './Achievements'
 import './AboutScene.css'
 
 const STARS = Array.from({ length: 28 }, (_, i) => ({
@@ -19,6 +20,7 @@ const STARS = Array.from({ length: 28 }, (_, i) => ({
 export default function AboutScene() {
   const root = useRef<HTMLElement>(null)
   const reduced = useReducedMotion()
+  const [bag, setBag] = useState(false)
 
   useGSAP(
     () => {
@@ -133,9 +135,16 @@ export default function AboutScene() {
               </div>
               <figcaption>
                 <strong className="pixel-title">{profile.name.toUpperCase()}</strong>
-                <span>Clase</span>
+                <span className="about__class">Clase</span>
                 <span>{profile.role}</span>
               </figcaption>
+              <button
+                type="button"
+                className="pixel-btn about__bag-btn"
+                onClick={() => setBag(true)}
+              >
+                Mochila de logros
+              </button>
             </figure>
           </div>
 
@@ -145,6 +154,7 @@ export default function AboutScene() {
           <p className="about__tagline z-ui">{profile.tagline}</p>
         </div>
       </div>
+      <Achievements open={bag} onClose={() => setBag(false)} />
     </section>
   )
 }

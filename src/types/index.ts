@@ -15,11 +15,20 @@ export interface ProfileStat {
   value: string
 }
 
+export interface Certification {
+  name: string
+  issuer: string
+  date: string
+  /** Public credential link; the button is hidden until there is one. */
+  href?: string
+}
+
 export interface Profile {
   name: string
   role: string
   tagline: string
   stats: ProfileStat[]
+  certifications: Certification[]
   links: Link[]
 }
 
@@ -28,6 +37,8 @@ export interface Project {
   name: string
   summary: string
   tags: string[]
+  /** "Stack adicional": links the project to skills without showing as tags. */
+  stack?: string[]
   /** Only fill these with real, confirmed information. Empty fields are hidden. */
   role?: string
   value?: string
@@ -38,7 +49,8 @@ export interface SkillGroup {
   id: string
   title: string
   book: string
-  quote: string
+  /** Short label for the group's tab. */
+  tab: string
   skills: string[]
 }
 

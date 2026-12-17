@@ -201,3 +201,92 @@
     display: none;
   }
 }
+
+.about__bag-btn {
+  justify-self: center;
+  min-height: 0;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.55rem;
+  line-height: 1.4;
+}
+
+/* Achievements dialog */
+.bag {
+  width: min(28rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.25rem;
+  color: var(--ink);
+  overflow-y: auto;
+}
+
+.bag[open] {
+  display: grid;
+  gap: 1rem;
+}
+
+.bag::backdrop {
+  background: rgb(20 16 40 / 0.6);
+}
+
+.bag__title {
+  font-size: 0.8rem;
+  color: #5b3f8c;
+}
+
+.bag__list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bag__item {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem 0.75rem;
+  background: #f3ecfb;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+}
+
+.bag__item strong {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.bag__item span {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.bag__link {
+  justify-self: start;
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #8a3b1f;
+}
+
+.bag__close {
+  justify-self: end;
+}
+
+@media (max-width: 899px) {
+  .about__inner {
+    gap: 0.9rem;
+  }
+
+  .about__bag-btn {
+    white-space: nowrap;
+    padding-inline: 0.5rem;
+    font-size: 0.5rem;
+  }
+
+  /* Room for the backpack button. */
+  .about__class {
+    display: none;
+  }
+}

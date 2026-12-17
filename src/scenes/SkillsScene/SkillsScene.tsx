@@ -11,8 +11,9 @@ import { useSound } from '../../hooks/useSound'
 import type { SceneProps } from '../../types'
 import './SkillsScene.css'
 
-/** Project names whose tags include this skill. */
-const usedIn = (skill: string) => projects.filter((p) => p.tags.includes(skill)).map((p) => p.name)
+/** Project names whose tags or extra stack include this skill. */
+const usedIn = (skill: string) =>
+  projects.filter((p) => [...p.tags, ...(p.stack ?? [])].includes(skill)).map((p) => p.name)
 
 const SPINES = [
   '#7c2d2d',
@@ -53,6 +54,8 @@ export default function SkillsScene({ goTo }: SceneProps) {
   const root = useRef<HTMLElement>(null)
   const [react, setReact] = useState(0)
   // Which skill's scroll is open, and whether it opens toward the right edge of its card.
+  // Phones show one group at a time (the tabs); wide screens show all of them.
+  const [tab, setTab] = useState(skillGroups[0].id)
   const [picked, setPicked] = useState<{ skill: string; alignRight: boolean } | null>(null)
   const reduced = useReducedMotion()
   const { sfx } = useSound()
@@ -150,64 +153,84 @@ export default function SkillsScene({ goTo }: SceneProps) {
             <p>Toca una habilidad para ver en qué proyectos la usé</p>
           </header>
 
-          {skillGroups.map((g) => (
-            <section
-              key={g.id}
-              className="skills__group panel z-ui"
-              style={{ '--book': g.book } as React.CSSProperties}
-              aria-labelledby={`skills-${g.id}-title`}
-            >
-              <h2 id={`skills-${g.id}-title`} className="skills__group-title">
-                {g.title}
-              </h2>
-              <ul className="chips">
-                {g.skills.map((skill) => {
-                  const used = usedIn(skill)
-                  const open = picked?.skill === skill
-                  return (
-                    <li key={skill} className={`skills__skill ${open ? 'is-open' : ''}`}>
-                      <button
-                        type="button"
-                        className="chip skills__chip"
-                        aria-expanded={open}
-                        onClick={(e) => pick(e, skill)}
-                      >
-                        {skill}
-                      </button>
-                      {open && (
-                        <div
-                          className={`skills__scroll ${picked.alignRight ? 'is-right' : ''}`}
-                          role="status"
+          <div className="skills__tabs z-ui">
+            {skillGroups.map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                className="skills__tab"
+                style={{ '--book': g.book } as React.CSSProperties}
+                aria-pressed={tab === g.id}
+                onClick={() => {
+                  sfx.click()
+                  setTab(g.id)
+                }}
+              >
+                {g.tab}
+              </button>
+            ))}
+          </div>
+
+          <div className="skills__groups">
+            {skillGroups.map((g) => (
+              <section
+                key={g.id}
+                className={`skills__group panel z-ui ${tab === g.id ? '' : 'is-off'}`}
+                style={{ '--book': g.book } as React.CSSProperties}
+                aria-labelledby={`skills-${g.id}-title`}
+              >
+                <h2 id={`skills-${g.id}-title`} className="skills__group-title">
+                  {g.title}
+                </h2>
+                <ul className="chips">
+                  {g.skills.map((skill) => {
+                    const used = usedIn(skill)
+                    const open = picked?.skill === skill
+                    return (
+                      <li key={skill} className={`skills__skill ${open ? 'is-open' : ''}`}>
+                        <button
+                          type="button"
+                          className="chip skills__chip"
+                          aria-expanded={open}
+                          onClick={(e) => pick(e, skill)}
                         >
-                          {used.length > 0 ? (
-                            <>
-                              <p className="skills__scroll-title">✦ Usada en</p>
-                              <ul>
-                                {used.map((name) => (
-                                  <li key={name}>{name}</li>
-                                ))}
-                              </ul>
-                              <button
-                                type="button"
-                                className="skills__scroll-link"
-                                onClick={() => goTo(2)}
-                              >
-                                Ver proyectos →
-                              </button>
-                            </>
-                          ) : (
-                            <p className="skills__scroll-empty">
-                              Lo he practicado en cursos, laboratorios y estudio personal.
-                            </p>
-                          )}
-                        </div>
-                      )}
-                    </li>
-                  )
-                })}
-              </ul>
-            </section>
-          ))}
+                          {skill}
+                        </button>
+                        {open && (
+                          <div
+                            className={`skills__scroll ${picked.alignRight ? 'is-right' : ''}`}
+                            role="status"
+                          >
+                            {used.length > 0 ? (
+                              <>
+                                <p className="skills__scroll-title">✦ Usada en</p>
+                                <ul>
+                                  {used.map((name) => (
+                                    <li key={name}>{name}</li>
+                                  ))}
+                                </ul>
+                                <button
+                                  type="button"
+                                  className="skills__scroll-link"
+                                  onClick={() => goTo(2)}
+                                >
+                                  Ver proyectos →
+                                </button>
+                              </>
+                            ) : (
+                              <p className="skills__scroll-empty">
+                                Lo he practicado en cursos, laboratorios y estudio personal.
+                              </p>
+                            )}
+                          </div>
+                        )}
+                      </li>
+                    )
+                  })}
+                </ul>
+              </section>
+            ))}
+          </div>
 
           <div className="skills__hero z-chars">
             <p className="bubble">{avatarLines.skills}</p>
